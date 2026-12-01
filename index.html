@@ -70,6 +70,7 @@ main { max-width:960px; }
 <a class="download" href="https://github.com/nicholasurban/afterglow-releases/releases/latest/download/Afterglow.dmg">Download Afterglow free</a>
 <div class="pills" role="list" aria-label="Requirements"><span class="pill" role="listitem"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>M1 or newer Mac</span><span class="pill" role="listitem"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="13" rx="2"/><path d="M8 21h8M12 16v5"/></svg>macOS 14 or later</span></div>
 <p class="req">Not for Intel Macs.</p>
+<p class="req" id="ver">Version <span id="ver-num">1.1.10</span> · released <span id="ver-date">Nov 30, 2026</span> · <a href="https://github.com/nicholasurban/afterglow-releases/releases">What's new</a></p>
 </section>
 <img class="shot" src="img/hero.jpg" width="2400" height="1520" alt="Afterglow's menu showing tonight's schedule and profiles, next to the profile editor">
 
@@ -124,5 +125,21 @@ main { max-width:960px; }
 
 <footer class="narrow">Made by Nick Urban @ Outliyr. <a href="https://github.com/nicholasurban/afterglow-releases/blob/main/LICENSE">License</a>.</footer>
 </main>
+<script>
+// Keep the version line in sync with the live update feed (same file the app checks).
+fetch('appcast.xml',{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{
+  const d=new DOMParser().parseFromString(t,'application/xml'),S='http://www.andymatuschak.org/xml-namespaces/sparkle';
+  let best=null,bn=-1;
+  for(const it of d.getElementsByTagName('item')){
+    const n=parseInt((it.getElementsByTagNameNS(S,'version')[0]||{}).textContent,10);
+    if(n>bn){bn=n;best=it;}
+  }
+  if(!best)return;
+  const v=(best.getElementsByTagNameNS(S,'shortVersionString')[0]||{}).textContent;
+  const pd=new Date((best.getElementsByTagName('pubDate')[0]||{}).textContent);
+  if(v)document.getElementById('ver-num').textContent=v.trim();
+  if(!isNaN(pd))document.getElementById('ver-date').textContent=pd.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}).catch(()=>{});
+</script>
 </body>
 </html>
