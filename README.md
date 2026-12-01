@@ -29,3 +29,7 @@ Reports contain only technical details: your Mac model, macOS and Afterglow vers
 Free to use. See [LICENSE](LICENSE).
 
 Made by Outliyr.
+
+## Changing the page
+
+Run `python3 scripts/check-spacing.py` before merging any `index.html` change (needs Python Playwright). It fails on cramped spacing or sideways scroll at 390 px and 1280 px.
