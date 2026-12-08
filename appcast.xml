@@ -6,6 +6,15 @@
     <description>Afterglow updates</description>
     <language>en</language>
     <item>
+      <title>Afterglow 1.1.15</title>
+      <pubDate>Tue, 08 Dec 2026 23:16:48 GMT</pubDate>
+      <sparkle:version>112</sparkle:version>
+      <sparkle:shortVersionString>1.1.15</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+      <enclosure url="https://github.com/nicholasurban/afterglow-releases/releases/download/v1.1.15/Afterglow-1.1.15.zip" length="12029427" type="application/octet-stream" sparkle:edSignature="yDkEAZgVhIHMu62T0Y4SBHq2vaiCVfWlYfA+LhBDlIepaiLDGx328Hh7WjxgRoAgFXVa/bFbK43sUI8tHfhvAQ==" />
+    </item>
+    <item>
       <title>Afterglow 1.1.14</title>
       <pubDate>Fri, 04 Dec 2026 07:23:24 GMT</pubDate>
       <sparkle:version>98</sparkle:version>
