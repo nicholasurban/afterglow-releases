@@ -18,7 +18,7 @@ Afterglow is signed and notarized by Apple.
 
 ## Privacy
 
-Your location, schedules and settings stay on your Mac. Afterglow has no account, analytics or ads.
+Your location, schedules and settings stay on your Mac. There are no analytics or ads. The free version needs no account; paid features use an Outliyr account for licensing.
 
 Optional crash reports are on by default. Turn them off in Settings > General > "Share crash reports".
 
@@ -26,7 +26,7 @@ Reports contain only technical details: your Mac model, macOS and Afterglow vers
 
 ## License
 
-Free to use. See [LICENSE](LICENSE).
+Natural is free on every screen. Every other feature is [one payment](https://outliyr.com/afterglow/). See [LICENSE](LICENSE).
 
 Made by Outliyr.
 
